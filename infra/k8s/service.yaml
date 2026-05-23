@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lucid-aryan-9f84ef706d-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: lucid-aryan-9f84ef706d
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

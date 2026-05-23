@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: lucid-aryan-9f84ef706d-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-efc52a-coll-190782abaa324fe6bf2797b5fe5e9a0d/ # e.g. /infallible-naveen-... lucid-aryan-9f84ef706d/
+  scaleTargetRef:
+    name: lucid-aryan-9f84ef706d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: lucid-aryan-9f84ef706d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
